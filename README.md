@@ -2,6 +2,10 @@
 
 These are my solutions for  **Google's foobar** and [Advent of Code](https://adventofcode.com/) coding challenges.
 
+## Google's foobar
+
+I participated in Google's foobar challenge in 2021. These are the solutions I came up with back then. They might be a bit dirty sometimes.
+
 ## Advent of Code progress
 
 ### 2025
