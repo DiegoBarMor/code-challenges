@@ -8,6 +8,20 @@ I participated in Google's foobar challenge in 2021. These are the solutions I c
 
 ## Advent of Code progress
 
+### 2026
+  * (XX) day 01
+  * (  ) day 02
+  * (  ) day 03
+  * (  ) day 04
+  * (  ) day 05
+  * (  ) day 06
+  * (  ) day 07
+  * (  ) day 08
+  * (  ) day 09
+  * (  ) day 10
+  * (  ) day 11
+  * (  ) day 12
+
 ### 2025
   * (XX) day 01
   * (XX) day 02
