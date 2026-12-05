@@ -1,0 +1,30 @@
+def is_equivalent_substr(s0: str, s1: str) -> bool:
+    return all((c0==c1) or (c0=='?') or (c1=='?') for c0,c1 in zip(s0,s1))
+
+def is_valid_length(line: str, n: int) -> bool:
+    l = len(line)
+    buffer = line + '?'*(n - l%n)
+    chunks = [buffer[i*n:(i+1)*n] for i in range(len(buffer) // n)]
+    unique_chunks = list(set(chunks))
+    if len(unique_chunks) == 1: return True
+
+    for i,s0 in enumerate(unique_chunks[:-1]):
+        for s1 in unique_chunks[i+1:]:
+            if not is_equivalent_substr(s0,s1): return False
+    return True
+
+def calc_min_instructions(line: str) -> int:
+    for l in range(1, len(line)):
+        if is_valid_length(line, l): return l
+    return len(line)
+
+def main(data):
+    total = sum(map(calc_min_instructions, data))
+    print(total) # PART 1: 8066
+    print() # PART 2:
+
+if __name__ == "__main__":
+    with open("input.txt", 'r') as file:
+    # with open("example.txt", 'r') as file:
+        data = file.read().strip().split()
+    main(data)
