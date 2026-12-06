@@ -12,7 +12,7 @@ I participated in Google's foobar challenge in 2021. These are the solutions I c
   * (XX) day 01
   * (XX) day 02
   * (X ) day 03
-  * (X ) day 04
+  * (XX) day 04
   * (  ) day 05
   * (  ) day 06
   * (  ) day 07

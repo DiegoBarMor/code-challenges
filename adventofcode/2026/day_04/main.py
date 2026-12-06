@@ -19,9 +19,11 @@ def calc_min_instructions(line: str) -> int:
     return len(line)
 
 def main(data):
-    total = sum(map(calc_min_instructions, data))
-    print(total) # PART 1: 8066
-    print() # PART 2:
+    total_sep = sum(map(calc_min_instructions, data))
+    total_merged = sum(map(calc_min_instructions, [''.join(data)]))
+
+    print(total_sep) # PART 1: 8066
+    print(total_merged) # PART 2: 1959
 
 if __name__ == "__main__":
     with open("input.txt", 'r') as file:

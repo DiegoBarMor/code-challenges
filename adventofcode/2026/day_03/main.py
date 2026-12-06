@@ -1,13 +1,13 @@
 import numpy as np
 
 def count_squares(mat: np.ndarray, length: int) -> int:
-    kernel = np.zeros((length, length), dtype = bool)
-    kernel[ 0,0] = True; kernel[ 0,-1] = True
-    kernel[-1,0] = True; kernel[-1,-1] = True
-
+    def is_square(submat: np.ndarray) -> bool: return all((
+        submat[ 0,0], submat[ 0,-1],
+        submat[-1,0], submat[-1,-1],
+    ))
     h,w = mat.shape
     return sum(
-        (mat[y0:y0+length, x0:x0+length] & kernel).sum() == 4
+        is_square(mat[y0:y0+length, x0:x0+length])
         for x0 in range(1+w-length)
         for y0 in range(1+h-length)
     )

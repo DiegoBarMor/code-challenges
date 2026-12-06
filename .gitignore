@@ -6,3 +6,5 @@ adventofcode/todo/
 adventofcode/**/example*.txt
 adventofcode/**/input.txt
 adventofcode/**/instructions.txt
+
+foobar/old/
