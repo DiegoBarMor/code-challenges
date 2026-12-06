@@ -13,7 +13,7 @@ I participated in Google's foobar challenge in 2021. These are the solutions I c
   * (XX) day 02
   * (XX) day 03
   * (XX) day 04
-  * (X ) day 05
+  * (XX) day 05
   * (  ) day 06
   * (  ) day 07
   * (  ) day 08
