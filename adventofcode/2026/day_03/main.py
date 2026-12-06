@@ -1,9 +1,9 @@
 import numpy as np
 
-def count_squares(mat: np.ndarray, length: int) -> int:
+def count_squares(mat: np.ndarray, length: int, rot: int) -> int:
     def is_square(submat: np.ndarray) -> bool: return all((
-        submat[ 0,0], submat[ 0,-1],
-        submat[-1,0], submat[-1,-1],
+        submat[     0,rot], submat[ rot,    -1],
+        submat[-1-rot,  0], submat[  -1,-1-rot],
     ))
     h,w = mat.shape
     return sum(
@@ -16,10 +16,15 @@ def main(data):
     mat = np.array([
         [c == '#' for c in row] for row in data
     ])
-    total_squares = sum(count_squares(mat, l) for l in range(2,mat.shape[0]+1))
+    kernel_sizes = tuple(range(2,mat.shape[0]+1))
+    nsquares_orig = sum(count_squares(mat, l, 0) for l in kernel_sizes)
+    nsquares_allrots = sum(
+        count_squares(mat, l, rot)
+        for l in kernel_sizes for rot in range(l-1)
+    )
 
-    print(total_squares) # PART 1: 405
-    print() # PART 2:
+    print(nsquares_orig) # PART 1: 405
+    print(nsquares_allrots) # PART 2: 2433
 
 if __name__ == "__main__":
     with open("input.txt", 'r') as file:
