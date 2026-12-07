@@ -5,6 +5,7 @@ def parse_nids(line: str) -> list[tuple[int,int]]:
 class Node:
     def __init__(self, nid: int):
         self.nid: int = nid
+        self.visited: bool = False
         self.edges: "list[Node]" = []
 
     def __repr__(self):
@@ -23,8 +24,13 @@ class Node:
 
 class Graph:
     def __init__(self, data: list[str]):
+        self.nodes: dict[int, Node]
+        self.all_layers: list[list[Node]] = [] # starting from outer layers and going deeper until the center (excluding the latter)
+        self.load_data(data)
+
+    def load_data(self, data: list[str]) -> None:
         nid_pairs = [tup for line in data for tup in parse_nids(line)]
-        self.nodes: dict[int, Node] = {
+        self.nodes = {
             nid: Node(nid) for nid in
             set(n0 for n0,_ in nid_pairs) | set(n1 for _,n1 in nid_pairs)
         }
@@ -37,33 +43,43 @@ class Graph:
             if node.is_corner(): return node
         raise RuntimeError()
 
-    def trim_borders(self) -> None:
+    def find_borders(self) -> list[Node]:
         start: Node = self.find_corner()
-        queue: set[Node] = {start}
-        visited: set[Node] = set()
-        borders: set[Node] = {start}
+        queue: list[Node] = [start]
+        borders: list[Node] = []
         while queue:
             node = queue.pop()
-            visited.add(node)
-            for neigh in node.edges:
-                if neigh in visited: continue
-                if len(neigh.edges) > 3: continue
-                borders.add(neigh)
-                queue.add(neigh)
+            if node.visited: continue
 
-        for node in borders:
+            node.visited = True
+            borders.append(node)
+            for neigh in node.edges:
+                if neigh.visited: continue
+                if len(neigh.edges) > 3: continue
+                queue.append(neigh)
+
+        return borders
+
+    def remove_nodes(self, nodes: list[Node]) -> None:
+        for node in nodes:
             for neigh in node.edges.copy():
                 neigh.disconnect(node)
             del self.nodes[node.nid]
 
     def trim_to_center(self) -> Node:
         while len(self.nodes) > 1:
-            self.trim_borders()
-        return tuple(self.nodes.values())[0]
+            outer_layer = self.find_borders()
+            self.all_layers.append(outer_layer.copy())
+            self.remove_nodes(outer_layer)
+        return next(iter(self.nodes.values()))
 
 def main(data):
     g = Graph(data)
     center = g.trim_to_center()
+
+    for layer in g.all_layers:
+        nids = [n.nid for n in layer]
+        print(len(nids), nids) # [WIP]
 
     print(center.nid) # PART 1: 1347
     print() # PART 2:
