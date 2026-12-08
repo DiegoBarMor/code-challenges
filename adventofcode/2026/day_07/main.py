@@ -1,3 +1,5 @@
+import re
+
 class Node:
     def __init__(self, name: str):
         self.name: str = name
@@ -5,31 +7,24 @@ class Node:
         self.delta: tuple[int, int] = None
         self.child0: "Node" = None
         self.child1: "Node" = None
-        self.tmp_instr: list[str] = []
 
-    @classmethod
-    def from_str(cls, data: str):
+    def parse_str(self, data: str, all_nodes: dict[str, "Node"]):
         buffer = data.split()
-        name = buffer.pop(0)
-        obj = cls(name)
-
-        buffer.pop(0) # remove unnecessary "is"
+        buffer = buffer[2:] # remove [name,"is"]
         word = buffer.pop(0)
 
         if word == "at":
             x,y = buffer[0].split(',')
-            obj.pos = (int(x), int(y))
-            return obj
-
-        if word == "between":
-            obj.tmp_instr = buffer
-            return obj
-
-        _, from_name = buffer
-        dx,dy = word.split(',')
-        obj.delta = (int(dx), int(dy))
-        obj.tmp_instr = [from_name]
-        return obj
+            self.pos = (int(x), int(y))
+        elif word == "between":
+            k0, _, k1 = buffer
+            self.child0 = all_nodes[k0]
+            self.child1 = all_nodes[k1]
+        else:
+            _, k0 = buffer
+            dx,dy = word.split(',')
+            self.delta = (int(dx), int(dy))
+            self.child0 = all_nodes[k0]
 
     def retrieve_coords(self) -> tuple[int,int]:
         if self.pos is not None: return self.pos
@@ -49,34 +44,28 @@ class Node:
         raise RuntimeError()
 
 class Graph:
-    def __init__(self, data: list[str]):
-        nodes = map(Node.from_str, data)
+    def __init__(self, data: str):
+        names = set(re.findall(r"[A-Z]+", data, re.MULTILINE))
         self.nodes: dict[str, Node] = {
-            n.name : n for n in nodes
+            name : Node(name) for name in names
         }
-
-        for node in self.nodes.values():
-            if not node.tmp_instr: continue
-
-            if len(node.tmp_instr) == 1:
-                k0 = node.tmp_instr[0]
-                node.child0 = self.nodes.get(k0)
-                continue
-
-            k0, _, k1 = node.tmp_instr
-            node.child0 = self.nodes.get(k0)
-            node.child1 = self.nodes.get(k1)
+        for line in data.splitlines():
+            name = line[:line.find(' ')]
+            self.nodes[name].parse_str(line, self.nodes)
 
 def main(data):
     g = Graph(data)
     shovel = g.nodes["SHOVEL"]
     pos_shovel = ','.join(map(str, shovel.retrieve_coords()))
 
+    # xmark = g.nodes["X"]
+    # pos_xmark = ','.join(map(str, xmark.retrieve_coords()))
+
     print(pos_shovel) # PART 1: 19154,14022
-    print() # PART 2:
+    # print(pos_xmark) # PART 2:
 
 if __name__ == "__main__":
     with open("input.txt", 'r') as file:
     # with open("example.txt", 'r') as file:
-        data = file.read().strip().splitlines()
+        data = file.read().strip()
     main(data)

@@ -14,7 +14,7 @@ I participated in Google's foobar challenge in 2021. These are the solutions I c
   * (XX) day 03
   * (XX) day 04
   * (XX) day 05
-  * (X/) day 06
+  * (XX) day 06
   * (X ) day 07
   * (  ) day 08
   * (  ) day 09

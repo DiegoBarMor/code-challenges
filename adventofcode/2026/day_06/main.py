@@ -3,6 +3,10 @@ DOWN = 1
 LEFT = 2
 UP = 3
 
+RX1,RY1 = 47,30
+RX2,RY2 = 29,59
+RX3,RY3 = 56,35
+
 def parse_nids(line: str) -> list[tuple[int,int]]:
     id0,buffer = line.split('-')
     return [(int(id0),int(id1)) for id1 in buffer.split(',')]
@@ -115,20 +119,20 @@ def main(data):
 
     ### assume origin (0,0) at top left corner
     ### assume most outer layer to define the direction of the coordinates
-    pos_1: tuple[int, int] = None
-    pos_2: tuple[int, int] = None
-    pos_3: tuple[int, int] = None
-    pos_7: tuple[int, int] = None
+    x_1: int = None; y_1: int = None
+    x_2: int = None; y_2: int = None
+    x_3: int = None; y_3: int = None
+    x_u: int = None; y_u: int = None
     for depth,names in enumerate(layer_names):
         nodes = [g.nodes[nid] for nid in names]
         layer_length = len(nodes) // 4
 
         x = depth; y = depth
         for i,node in enumerate(nodes):
-            if node.nid == 1: pos_1 = (x, y)
-            if node.nid == 2: pos_2 = (x, y)
-            if node.nid == 3: pos_3 = (x, y)
-            if node.nid == 2026: pos_7 = (x, y)
+            if node.nid == 1:    x_1, y_1 = x, y
+            if node.nid == 2:    x_2, y_2 = x, y
+            if node.nid == 3:    x_3, y_3 = x, y
+            if node.nid == 2026: x_u, y_u = x, y
 
             direction = i // layer_length
             if   direction == RIGHT: x += 1
@@ -138,33 +142,26 @@ def main(data):
             else: raise ValueError(f"Invalid direction: {direction}")
 
     import numpy as np
-    pos_1 = np.array(pos_1)
-    pos_2 = np.array(pos_2)
-    pos_3 = np.array(pos_3)
-    pos_7 = np.array(pos_7)
-    ref_1 = np.array([47,30])
-    ref_2 = np.array([29,59])
-    ref_3 = np.array([56,35])
+    ref_1 = np.array([RX1,RY1])
+    ref_2 = np.array([RX2,RY2]) - ref_1
+    ref_3 = np.array([RX3,RY3]) - ref_1
 
-    pos_2 -= pos_1
-    pos_3 -= pos_1
-    pos_7 -= pos_1
+    pos_1 = np.array([x_1, y_1])
+    pos_2 = np.array([x_2, y_2]) - pos_1
+    pos_3 = np.array([x_3, y_3]) - pos_1
+    pos_u = np.array([x_u, y_u]) - pos_1
 
-    ref_2 -= ref_1
-    ref_3 -= ref_1
-
-    a,b = pos_2
-    c,d = pos_3
-    matY = np.array([ref_2, ref_3])
-    matX = (1/(a*d-b*c)) * np.array([
-        [d, -b],
-        [-c , a]
+    det = pos_2[0]*pos_3[1] - pos_2[1]*pos_3[0]
+    matA = np.array([ref_2, ref_3])
+    matB = (1/det) * np.array([
+        [ pos_3[1], -pos_2[1]],
+        [-pos_3[0],  pos_2[0]]
     ])
-    mat = matY @ matX
-    new_pos_7 = (mat.T @ pos_7) +  ref_1
+    mat = matA @ matB
+    new_pos_u = (mat.T @ pos_u) + ref_1
 
     print(center.nid) # PART 1: 1347
-    print(','.join(str(int(x)) for x in new_pos_7)) # PART 2: 33,41
+    print(','.join(str(int(x)) for x in new_pos_u)) # PART 2: 33,41
 
 if __name__ == "__main__":
     with open("input.txt", 'r') as file:
