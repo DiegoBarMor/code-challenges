@@ -16,8 +16,8 @@ I participated in Google's foobar challenge in 2021. These are the solutions I c
   * (XX) day 05
   * (XX) day 06
   * (X ) day 07
-  * (  ) day 08
-  * (  ) day 09
+  * (X ) day 08
+  * (X ) day 09
   * (  ) day 10
   * (  ) day 11
   * (  ) day 12
