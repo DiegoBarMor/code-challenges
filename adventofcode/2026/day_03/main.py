@@ -12,7 +12,7 @@ def count_squares(mat: np.ndarray, length: int, rot: int) -> int:
         for y0 in range(1+h-length)
     )
 
-def main(data):
+def main(data: list[str]):
     mat = np.array([
         [c == '#' for c in row] for row in data
     ])
@@ -27,7 +27,7 @@ def main(data):
     print(nsquares_allrots) # PART 2: 2433
 
 if __name__ == "__main__":
-    with open("input.txt", 'r') as file:
-    # with open("example.txt", 'r') as file:
-        data = file.read().strip().split()
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().split()
+    data = Path("input.txt").read_text().strip().split()
     main(data)

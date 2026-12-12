@@ -67,7 +67,6 @@ STR2CLASS = {
 def parse(chars: str) -> tuple[str, Node, "str", "str"]:
     inp,name = chars.strip().split(" -> ")
     parts = inp.split()
-
     for part in parts:
         if part.isnumeric() and part not in SOURCES:
             SOURCES[part] = Source(value = int(part))
@@ -81,30 +80,32 @@ def parse(chars: str) -> tuple[str, Node, "str", "str"]:
     cls_node = STR2CLASS[parts[1]]
     return name, cls_node(), parts[0], parts[2]
 
+def main(data: list[str]):
+    names, nodes, str0s, str1s = zip(*(parse(row) for row in data))
+    graph: dict[str, Node] = {name:node for name,node in zip(names,nodes)}
+    assert len(nodes) == len(graph)
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split('\n')
+    graph.update(SOURCES)
 
+    node: Node
+    for node,str0,str1 in zip(nodes, str0s, str1s):
+        if isinstance(node, Source): continue
+        src0 = graph[str0]
+        src1 = graph.get(str1)
+        node.set_sources(src0, src1)
 
-names, nodes, str0s, str1s = zip(*(parse(row) for row in data))
-graph = {name:node for name,node in zip(names,nodes)}
-assert len(nodes) == len(graph)
+    target_node: Node = graph['a']
+    result_0 = target_node.get_value()
 
-graph.update(SOURCES)
+    for node in nodes: node.reset()
+    graph['b'].set_value(result_0)
+    result_1 = target_node.get_value()
 
-for node,str0,str1 in zip(nodes, str0s, str1s):
-    if isinstance(node, Source): continue
-    src0 = graph[str0]
-    src1 = graph.get(str1)
-    node.set_sources(src0, src1)
+    print(result_0) # PART 1: 3176
+    print(result_1) # PART 2: 14710
 
-target_node = graph['a']
-result_0 = target_node.get_value()
-
-for node in nodes: node.reset()
-graph['b'].set_value(result_0)
-result_1 = target_node.get_value()
-
-
-print(result_0) # PART 1: 3176
-print(result_1) # PART 2: 14710
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().splitlines()
+    data = Path("input.txt").read_text().strip().splitlines()
+    main(data)

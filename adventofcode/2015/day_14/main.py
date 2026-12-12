@@ -46,23 +46,26 @@ class Reindeer:
             resting = not resting
 
 SECONDS = 2503
+def main(data: list[str]):
+    reindeers = [Reindeer(row) for row in data]
+    for r in reindeers: r.run_simple(SECONDS)
+    winning_dist = max(r.distance for r in reindeers)
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split('\n')
+    for r in reindeers: r.reset()
+    for r in reindeers: r.run_detailed(SECONDS)
 
-reindeers = [Reindeer(row) for row in data]
-for r in reindeers: r.run_simple(SECONDS)
-winning_dist = max(r.distance for r in reindeers)
+    for i in range(SECONDS):
+        max_dist = max(r.dists[i] for r in reindeers)
+        for r in filter(lambda r: r.dists[i] == max_dist, reindeers):
+            r.points += 1
 
-for r in reindeers: r.reset()
-for r in reindeers: r.run_detailed(SECONDS)
+    winning_points = max(r.points for r in reindeers)
 
-for i in range(SECONDS):
-    max_dist = max(r.dists[i] for r in reindeers)
-    for r in filter(lambda r: r.dists[i] == max_dist, reindeers):
-        r.points += 1
+    print(winning_dist)   # PART 1: 2696
+    print(winning_points) # PART 2: 1084
 
-winning_points = max(r.points for r in reindeers)
-
-print(winning_dist)   # PART 1: 2696
-print(winning_points) # PART 2: 1084
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().splitlines()
+    data = Path("input.txt").read_text().strip().splitlines()
+    main(data)

@@ -23,18 +23,20 @@ def decrypt(room: tuple[str,int,str]) -> str:
     shifter['-'] = ' '
     return ''.join(map(lambda c: shifter[c], encoded))
 
+def main(data: list[str]):
+    rooms = list(map(parse, data))
+    sum_sectors = sum(map(validate, rooms))
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split('\n')
+    for room in rooms:
+        if "northpole" in decrypt(room):
+            sector_npstorage = room[1]
+            break
 
+    print(sum_sectors) # PART 1: 137896
+    print(sector_npstorage) # PART 2: 501
 
-rooms = list(map(parse, data))
-sum_sectors = sum(map(validate, rooms))
-
-for room in rooms:
-    if "northpole" in decrypt(room):
-        sector_npstorage = room[1]
-        break
-
-print(sum_sectors) # PART 1: 137896
-print(sector_npstorage) # PART 2: 501
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().splitlines()
+    data = Path("input.txt").read_text().strip().splitlines()
+    main(data)

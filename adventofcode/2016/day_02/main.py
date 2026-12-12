@@ -23,7 +23,7 @@ BUTTONS_1 = [
     ['',  '',  '',  '',  '',  '', ''],
 ]
 
-def navigate_keypad(buttons: list[list[str]], pos_init: tuple[int, int]):
+def navigate_keypad(data: list[str], buttons: list[list[str]], pos_init: tuple[int, int]):
     pressed = ''
     py,px = pos_init
     for row in data:
@@ -37,10 +37,12 @@ def navigate_keypad(buttons: list[list[str]], pos_init: tuple[int, int]):
         pressed += buttons[py][px]
     return pressed
 
+def main(data: list[str]):
+    print(navigate_keypad(data, BUTTONS_0, pos_init = (2,2))) # PART 1: 44558
+    print(navigate_keypad(data, BUTTONS_1, pos_init = (3,1))) # PART 2: 6BBAD
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split()
-
-
-print(navigate_keypad(BUTTONS_0, pos_init = (2,2))) # PART 1: 44558
-print(navigate_keypad(BUTTONS_1, pos_init = (3,1))) # PART 2: 6BBAD
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().split()
+    data = Path("input.txt").read_text().strip().split()
+    main(data)

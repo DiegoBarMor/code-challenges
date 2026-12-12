@@ -36,23 +36,25 @@ def has_two_doubles(lst: list[int]):
 def is_valid(lst: list[int]):
     return has_three_consecutives(lst) and has_two_doubles(lst[-5:])
 
+def main(data: str):
+    for f,r in zip(FORBIDDEN, REPLACEMENT):
+        pos = data.find(f)
+        if pos == -1: continue
+        data = data[:pos] + r + (len(data)-1-pos)*'a'
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip()
+    pwd = [CHAR2NUM[c] for c in data]
+    while not is_valid(pwd): cycle(pwd)
+    first_cycle  = ''.join(NUM2CHAR[n] for n in pwd)
 
+    cycle(pwd)
+    while not is_valid(pwd): cycle(pwd)
+    second_cycle = ''.join(NUM2CHAR[n] for n in pwd)
 
-for f,r in zip(FORBIDDEN, REPLACEMENT):
-    pos = data.find(f)
-    if pos == -1: continue
-    data = data[:pos] + r + (len(data)-1-pos)*'a'
+    print(first_cycle)  # PART 1: vzbxxyzz
+    print(second_cycle) # PART 2: vzcaabcc
 
-pwd = [CHAR2NUM[c] for c in data]
-while not is_valid(pwd): cycle(pwd)
-first_cycle  = ''.join(NUM2CHAR[n] for n in pwd)
-
-cycle(pwd)
-while not is_valid(pwd): cycle(pwd)
-second_cycle = ''.join(NUM2CHAR[n] for n in pwd)
-
-print(first_cycle)  # PART 1: vzbxxyzz
-print(second_cycle) # PART 2: vzcaabcc
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip()
+    data = Path("input.txt").read_text().strip()
+    main(data)

@@ -48,10 +48,12 @@ def supports_ssl(chars: str) -> bool:
             return True
     return False
 
+def main(data: list[str]):
+    print(sum(map(supports_tls, data))) # PART 1: 105
+    print(sum(map(supports_ssl, data))) # PART 2: 258
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split()
-
-
-print(sum(map(supports_tls, data))) # PART 1: 105
-print(sum(map(supports_ssl, data))) # PART 2: 258
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().split()
+    data = Path("input.txt").read_text().strip().split()
+    main(data)

@@ -24,24 +24,27 @@ class Sue:
             if v != r: return False
         return True
 
-
 REF = {
     "children": 3, "cats": 7, "samoyeds": 2, "pomeranians": 3, "akitas": 0,
     "vizslas": 0, "goldfish": 5, "trees": 3, "cars": 2, "perfumes": 1,
 }
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split('\n')
+def main(data: list[str]):
+    sues = [Sue(row) for row in data]
 
-sues = [Sue(row) for row in data]
+    candidates = list(filter(lambda s: s.matches_v0(REF), sues))
+    assert len(candidates) == 1
+    aunt_0 = candidates[0]
 
-candidates = list(filter(lambda s: s.matches_v0(REF), sues))
-assert len(candidates) == 1
-aunt_0 = candidates[0]
+    candidates = list(filter(lambda s: s.matches_v1(REF), sues))
+    assert len(candidates) == 1
+    aunt_1 = candidates[0]
 
-candidates = list(filter(lambda s: s.matches_v1(REF), sues))
-assert len(candidates) == 1
-aunt_1 = candidates[0]
+    print(aunt_0.idx) # PART 1: 40
+    print(aunt_1.idx) # PART 2: 241
 
-print(aunt_0.idx) # PART 1: 40
-print(aunt_1.idx) # PART 2: 241
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().splitlines()
+    data = Path("input.txt").read_text().strip().splitlines()
+    main(data)

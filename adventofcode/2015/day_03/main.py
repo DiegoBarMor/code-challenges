@@ -29,10 +29,12 @@ def n_visited_next_year(deltas: str):
             visited.add(pos_1)
     return len(visited)
 
+def main(data: str):
+    print(n_visited_first_year(data)) # PART 1: 2592
+    print(n_visited_next_year (data)) # PART 2: 2360
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip()
-
-
-print(n_visited_first_year(data)) # PART 1: 2592
-print(n_visited_next_year (data)) # PART 2: 2360
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip()
+    data = Path("input.txt").read_text().strip()
+    main(data)

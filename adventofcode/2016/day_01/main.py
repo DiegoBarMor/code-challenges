@@ -38,34 +38,35 @@ def get_intersection(lineA, lineB) -> bool:
         if (ay0 < by0 < ay1) and (bx0 <= ax0 <= bx1):
             return (ax0,by0)
 
+def main(data: list[str]):
+    pos = (0,0)
+    facing = NORTH
+    first_duplicate_pos = None
+    lines = []
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split(", ")
+    for s in data:
+        facing, delta = parse(s, facing)
+        new_pos = vec_sum(pos, delta)
 
+        if first_duplicate_pos is not None:
+            pos = new_pos; continue
 
-pos = (0,0)
-facing = NORTH
-first_duplicate_pos = None
-lines = []
+        new_line = pos[0], new_pos[0], pos[1], new_pos[1]
 
-for s in data:
-    facing, delta = parse(s, facing)
-    new_pos = vec_sum(pos, delta)
+        for line in lines:
+            intersection = get_intersection(line, new_line)
+            if intersection is None: continue
+            first_duplicate_pos = intersection
+            break
 
-    if first_duplicate_pos is not None:
-        pos = new_pos; continue
+        lines.append(new_line)
+        pos = new_pos
 
-    new_line = pos[0], new_pos[0], pos[1], new_pos[1]
+    print(dL1_to_origin(pos)) # PART 1: 236
+    print(dL1_to_origin(first_duplicate_pos)) # PART 2: 182
 
-    for line in lines:
-        intersection = get_intersection(line, new_line)
-        if intersection is None: continue
-        first_duplicate_pos = intersection
-        break
-
-    lines.append(new_line)
-    pos = new_pos
-
-
-print(dL1_to_origin(pos)) # PART 1: 236
-print(dL1_to_origin(first_duplicate_pos)) # PART 2: 182
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().split(", ")
+    data = Path("input.txt").read_text().strip().split(", ")
+    main(data)

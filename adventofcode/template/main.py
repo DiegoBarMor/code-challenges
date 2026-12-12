@@ -1,9 +1,9 @@
-def main(data):
+def main(data: list[str]):
     print() # PART 1:
     print() # PART 2:
 
 if __name__ == "__main__":
-    # with open("input.txt", 'r') as file:
-    with open("example.txt", 'r') as file:
-        data = file.read().strip().split()
+    from pathlib import Path
+    data = Path("example.txt").read_text().strip().split()
+    # data = Path("input.txt").read_text().strip().split()
     main(data)

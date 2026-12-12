@@ -43,7 +43,7 @@ def apply_combos(instrs, max_ncombo: int) -> set[str]:
             queue.add((val,depth+1))
     return out
 
-def main(data):
+def main(data: list[str]):
     instrs = [parse_instr(x) for x in data]
     nums_max3    = sum(map(int, apply_combos(instrs, 3)))
     nums_unbound = sum(map(int, apply_combos(instrs, float("inf"))))
@@ -52,7 +52,7 @@ def main(data):
     print(nums_unbound) # PART 2: 38466243
 
 if __name__ == "__main__":
-    with open("input.txt", 'r') as file:
-    # with open("example.txt", 'r') as file:
-        data = file.read().strip().split()
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().split()
+    data = Path("input.txt").read_text().strip().split()
     main(data)

@@ -27,7 +27,6 @@ class Node:
             queue.update(node.forward())
         return False
 
-
 class Graph:
     def __init__(self, data: str):
         self.nodes = {name: Node(name) for name in set(data.replace(':', '').split())}
@@ -65,30 +64,32 @@ class Graph:
             node.parents  = [n for n in node.parents  if not n.unaccessible]
         self.nodes = trimmed
 
+def main(data: str):
+    graph = Graph(data)
+    npaths_src0_sink = graph.calc_npaths(graph.SRC0, graph.SINK, Node.forward)
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip()
+    tsrc, tdest = (graph.TARGET0, graph.TARGET1) if \
+        graph.TARGET0.has_directed_path(graph.TARGET1) \
+        else (graph.TARGET1, graph.TARGET0)
 
+    npaths_src1_tsrc = graph.calc_npaths(tsrc, graph.SRC1, Node.backward)
+    npaths_tdest_sink = graph.calc_npaths(tdest, graph.SINK, Node.forward)
 
-graph = Graph(data)
-npaths_src0_sink = graph.calc_npaths(graph.SRC0, graph.SINK, Node.forward)
+    for node in graph.nodes.values():
+        node.unaccessible = not (tsrc.has_directed_path(node) and node.has_directed_path(tdest))
 
-tsrc, tdest = (graph.TARGET0, graph.TARGET1) if \
-    graph.TARGET0.has_directed_path(graph.TARGET1) \
-    else (graph.TARGET1, graph.TARGET0)
+    graph.trim()
 
-npaths_src1_tsrc = graph.calc_npaths(tsrc, graph.SRC1, Node.backward)
-npaths_tdest_sink = graph.calc_npaths(tdest, graph.SINK, Node.forward)
+    npaths_tsrc_tdest = graph.calc_npaths(tsrc, tdest, Node.forward)
 
-for node in graph.nodes.values():
-    node.unaccessible = not (tsrc.has_directed_path(node) and node.has_directed_path(tdest))
+    print(npaths_src0_sink) # PART 1: 543
+    print(npaths_src1_tsrc*npaths_tsrc_tdest*npaths_tdest_sink) # PART 2: 479511112939968
+    # npaths_src1_tsrc = 2588
+    # npaths_tsrc_tdest = 18007824
+    # npaths_tdest_sink = 10289
 
-graph.trim()
-
-npaths_tsrc_tdest = graph.calc_npaths(tsrc, tdest, Node.forward)
-
-print(npaths_src0_sink) # PART 1: 543
-print(npaths_src1_tsrc*npaths_tsrc_tdest*npaths_tdest_sink) # PART 2: 479511112939968
-# npaths_src1_tsrc = 2588
-# npaths_tsrc_tdest = 18007824
-# npaths_tdest_sink = 10289
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip()
+    data = Path("input.txt").read_text().strip()
+    main(data)

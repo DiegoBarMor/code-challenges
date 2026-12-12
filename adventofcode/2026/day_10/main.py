@@ -42,7 +42,7 @@ class Graph:
                 queue.append(neigh)
         return float("inf")
 
-def main(data):
+def main(data: list[str]):
     graphs = [Graph(chunk.splitlines()) for chunk in data]
     prod_steps = 1
     for g in graphs:
@@ -52,7 +52,7 @@ def main(data):
     print() # PART 2:
 
 if __name__ == "__main__":
-    with open("input.txt", 'r') as file:
-    # with open("example.txt", 'r') as file:
-        data = file.read().strip().split("\n\n")
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().split("\n\n")
+    data = Path("input.txt").read_text().strip().split("\n\n")
     main(data)

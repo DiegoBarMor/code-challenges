@@ -14,7 +14,7 @@ def nsteps(i: str, j: str) -> int:
 def count_total_steps(s: str) -> int:
     return sum(nsteps(i,j) for i,j in zip(s[:-1], s[1:]))
 
-def main(data):
+def main(data: str):
     data = 'r' + data # always start at an implicit r
     total_steps = count_total_steps(data)
     max_total_steps = count_total_steps(maximize_steps(data))
@@ -23,8 +23,7 @@ def main(data):
     print(max_total_steps) # PART 2: 6397
 
 if __name__ == "__main__":
-    with open("input.txt", 'r') as file:
-    # with open("example.txt", 'r') as file:
-        data = file.read().strip()
-
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip()
+    data = Path("input.txt").read_text().strip()
     main(data)

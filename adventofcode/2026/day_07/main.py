@@ -53,7 +53,7 @@ class Graph:
             name = line[:line.find(' ')]
             self.nodes[name].parse_str(line, self.nodes)
 
-def main(data):
+def main(data: str):
     g = Graph(data)
     shovel = g.nodes["SHOVEL"]
     pos_shovel = ','.join(map(str, shovel.retrieve_coords()))
@@ -65,7 +65,7 @@ def main(data):
     # print(pos_xmark) # PART 2:
 
 if __name__ == "__main__":
-    with open("input.txt", 'r') as file:
-    # with open("example.txt", 'r') as file:
-        data = file.read().strip()
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip()
+    data = Path("input.txt").read_text().strip()
     main(data)

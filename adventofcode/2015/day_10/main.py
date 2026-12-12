@@ -15,9 +15,12 @@ def n_look_and_say(chars: str, n: int):
         chars = look_and_say(chars)
     return chars
 
+def main(data: str):
+    print(len(n_look_and_say(data, 40))) # PART 1: 329356
+    print(len(n_look_and_say(data, 50))) # PART 2: 4666278
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip()
-
-print(len(n_look_and_say(data, 40))) # PART 1: 329356
-print(len(n_look_and_say(data, 50))) # PART 2: 4666278
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip()
+    data = Path("input.txt").read_text().strip()
+    main(data)

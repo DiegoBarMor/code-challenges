@@ -32,15 +32,17 @@ def parse(chars: str) -> tuple[callable, int, int]:
     arg1 = int(parts[4])
     return func, arg0, arg1
 
+def main(data: list[str]):
+    arr = np.zeros((HSCREEN, WSCREEN), dtype = bool)
+    for row in data:
+        func, arg0, arg1 = parse(row)
+        func(arr, arg0, arg1)
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split('\n')
+    print(np.sum(arr)) # PART 1: 123
+    print(formatarr(arr)) # PART 2: AFBUPZBJPS
 
-
-arr = np.zeros((HSCREEN, WSCREEN), dtype = bool)
-for row in data:
-    func, arg0, arg1 = parse(row)
-    func(arr, arg0, arg1)
-
-print(np.sum(arr)) # PART 1: 123
-print(formatarr(arr)) # PART 2: AFBUPZBJPS
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().splitlines()
+    data = Path("input.txt").read_text().strip().splitlines()
+    main(data)

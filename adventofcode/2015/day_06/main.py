@@ -61,10 +61,12 @@ class LightsAlt(Lights):
     def _toggle(self, r: MatRange):
         self._arr[r.i0:r.i1, r.j0:r.j1] += 2
 
+def main(data: list[str]):
+    print(Lights   (data).calc_brightness()) # PART 1: 543903
+    print(LightsAlt(data).calc_brightness()) # PART 2: 14687245
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split('\n')
-
-
-print(Lights   (data).calc_brightness()) # PART 1: 543903
-print(LightsAlt(data).calc_brightness()) # PART 2: 14687245
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().splitlines()
+    data = Path("input.txt").read_text().strip().splitlines()
+    main(data)

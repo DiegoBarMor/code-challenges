@@ -1,14 +1,13 @@
 import re
 
 class Marker:
-    def __init__(self, re_match):
+    def __init__(self, re_match: re.Match):
         self.i, self.j = re_match.span()
         self.subsequent, self.repeat = map(int,
             re_match.group().lstrip('(').rstrip(')').split('x')
         )
 
     def __len__(self): return self.j - self.i
-
 
 def get_markers(chars: str):
     return (Marker(m) for m in re.finditer(r"\(\d+x\d+\)", chars))
@@ -31,10 +30,12 @@ def decompress_v2(chars: str) -> int:
             reps[i] = 0
     return sum(reps)
 
+def main(data: str):
+    print(decompress_v1(data)) # PART 1: 183269
+    print(decompress_v2(data)) # PART 2: 11317278863
 
-with open("input.txt", 'r') as file:
-    data = file.read().strip().replace(' ', '').replace('\n', '')
-
-
-print(decompress_v1(data)) # PART 1: 183269
-print(decompress_v2(data)) # PART 2: 11317278863
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().replace(' ', '').replace('\n', '')
+    data = Path("input.txt").read_text().strip().replace(' ', '').replace('\n', '')
+    main(data)

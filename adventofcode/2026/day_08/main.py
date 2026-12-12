@@ -1,4 +1,4 @@
-def main(data):
+def main(data: list[str]):
     seq = data[0].split()[1]
     start = int(data[1].split()[2])
     length = int(data[2].split()[2])
@@ -13,7 +13,7 @@ def main(data):
     print() # PART 2:
 
 if __name__ == "__main__":
-    with open("input.txt", 'r') as file:
-    # with open("example.txt", 'r') as file:
-        data = file.read().strip().splitlines()
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().splitlines()
+    data = Path("input.txt").read_text().strip().splitlines()
     main(data)

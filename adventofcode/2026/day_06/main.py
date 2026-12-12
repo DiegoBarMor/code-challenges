@@ -50,7 +50,6 @@ class Graph:
             nid: Node(nid) for nid in
             set(n0 for n0,_ in nid_pairs) | set(n1 for _,n1 in nid_pairs)
         }
-
         for id0,id1 in nid_pairs:
             self.nodes[id0].connect(self.nodes[id1])
 
@@ -89,7 +88,7 @@ class Graph:
             self.remove_nodes(outer_layer)
         return next(iter(self.nodes.values()))
 
-def main(data):
+def main(data: list[str]):
     g = Graph(data)
     center = g.trim_to_center()
     layer_names = g.layer_names.copy()
@@ -164,7 +163,7 @@ def main(data):
     print(','.join(str(int(x)) for x in new_pos_u)) # PART 2: 33,41
 
 if __name__ == "__main__":
-    with open("input.txt", 'r') as file:
-    # with open("example.txt", 'r') as file:
-        data = file.read().strip().split()
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().split()
+    data = Path("input.txt").read_text().strip().split()
     main(data)

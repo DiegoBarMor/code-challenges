@@ -37,22 +37,25 @@ def cookie_score(ings: list[Ingredient]):
     tex = max(0, sum(ing.texture    for ing in ings))
     return cap * dur * fla * tex
 
-
-with open("input.txt", 'r') as file:
-    data = file.read().strip().split('\n')
-
 NTOTAL   = 100
 CALORIES = 500
 
-ingredients = [Ingredient.parse(row) for row in data]
-max_score_all = 0
-max_score_cal = 0
-for combo in iterate_integer_partitions(len(data), NTOTAL):
-    ings = [ing.multiply(mul) for mul,ing in zip(combo, ingredients)]
-    score = cookie_score(ings)
-    max_score_all = max(max_score_all, score)
-    if sum(ing.calories for ing in ings) != CALORIES: continue
-    max_score_cal = max(max_score_cal, score)
+def main(data: list[str]):
+    ingredients = [Ingredient.parse(row) for row in data]
+    max_score_all = 0
+    max_score_cal = 0
+    for combo in iterate_integer_partitions(len(data), NTOTAL):
+        ings = [ing.multiply(mul) for mul,ing in zip(combo, ingredients)]
+        score = cookie_score(ings)
+        max_score_all = max(max_score_all, score)
+        if sum(ing.calories for ing in ings) != CALORIES: continue
+        max_score_cal = max(max_score_cal, score)
 
-print(max_score_all) # PART 1: 21367368
-print(max_score_cal) # PART 2: 1766400
+    print(max_score_all) # PART 1: 21367368
+    print(max_score_cal) # PART 2: 1766400
+
+if __name__ == "__main__":
+    from pathlib import Path
+    # data = Path("example.txt").read_text().strip().splitlines()
+    data = Path("input.txt").read_text().strip().splitlines()
+    main(data)
