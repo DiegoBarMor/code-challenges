@@ -1,9 +1,11 @@
+import numpy as np
+
 EAST = 0
 NORTH = 1
 WEST = 2
 SOUTH = 3
 
-GRID_SIZE = 5 # must be odd
+GRID_SIZE = 9 # must be odd
 
 def get_pos_cartesian(pos_spiral: int) -> int:
     if pos_spiral == 1: return 0,0
@@ -27,24 +29,30 @@ def get_pos_cartesian(pos_spiral: int) -> int:
     if side == WEST : return       -layer, pos - layer
     if side == SOUTH: return  pos - layer,       layer
 
+def cumsum_minikernel(grid: np.ndarray, ic: int, jc: int) -> int:
+    i0 = max(0, ic-1)        ; j0 = max(0, jc-1)
+    i1 = min(ic+2, GRID_SIZE); j1 = min(jc+2, GRID_SIZE)
+    return np.sum(grid[i0:i1,j0:j1])
+
 def calc_spiral_cumsum(threshold: int):
-    import numpy as np
-    arr = np.zeros((GRID_SIZE, GRID_SIZE))
+    arr = np.zeros((GRID_SIZE, GRID_SIZE), dtype = int)
     middle = GRID_SIZE//2
-    for idx in range(1,GRID_SIZE**2+1):
+    arr[middle, middle] = 1
+
+    for idx in range(2,GRID_SIZE**2+1):
         x,y = get_pos_cartesian(idx)
         i = middle + y
         j = middle + x
-        arr[i,j] = idx
-        # if point > threshold: return point
-    print(arr)
+        cs = cumsum_minikernel(arr, i, j)
+        if cs > threshold: return cs
+        arr[i,j] = cs
 
 def main(data: str):
     x,y = get_pos_cartesian(pos_spiral = int(data))
     dist_manhattan = abs(x)+abs(y)
 
     print(dist_manhattan) # PART 1: 419
-    print(calc_spiral_cumsum(int(data))) # PART 2:
+    print(calc_spiral_cumsum(int(data))) # PART 2: 295229
 
 if __name__ == "__main__":
     from pathlib import Path

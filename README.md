@@ -229,7 +229,7 @@ I participated in Google's foobar challenge in 2021. These are the solutions I c
 ### 2017
   * (XX) day 01
   * (XX) day 02
-  * (X ) day 03
+  * (XX) day 03
   * (  ) day 04
   * (  ) day 05
   * (  ) day 06
