@@ -2,6 +2,8 @@
 desktop.ini
 .vscode
 
+todo/
+
 adventofcode/todo/
 adventofcode/**/example*.txt
 adventofcode/**/input.txt

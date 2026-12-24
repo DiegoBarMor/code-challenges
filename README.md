@@ -117,7 +117,6 @@ I participated in Google's foobar challenge in 2021. These are the solutions I c
   * (  ) day 02
   * (  ) day 01
 
-
 ### 2021
   * (  ) day 25
   * (  ) day 24
@@ -244,7 +243,7 @@ I participated in Google's foobar challenge in 2021. These are the solutions I c
   * (  ) day 11
   * (  ) day 10
   * (  ) day 09
-  * (  ) day 08
+  * (XX) day 08
   * (XX) day 07
   * (XX) day 06
   * (XX) day 05
