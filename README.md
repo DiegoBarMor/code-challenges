@@ -238,7 +238,7 @@ I participated in Google's foobar challenge in 2021. These are the solutions I c
   * (  ) day 16
   * (  ) day 15
   * (  ) day 14
-  * (  ) day 13
+  * (XX) day 13
   * (XX) day 12
   * (XX) day 11
   * (XX) day 10
